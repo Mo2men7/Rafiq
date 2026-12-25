@@ -3,3 +3,104 @@
 @import "tailwindcss/utilities.css";
 
 @import "nativewind/theme";
+
+/* app.json keeps "userInterfaceStyle": "automatic", so dark: is the OS
+   preference. Declared explicitly so the intent is visible. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --color-ground: #f6f4ee;
+  --color-surface: #ffffff;
+  --color-ink: #17231f;
+  --color-ink-muted: #4e5c56;
+  --color-emerald: #1e5b4a;
+  --color-mist: #e4eee9;
+  --color-hairline: #e9ede9;
+  --color-overlay: rgba(0, 0, 0, 0.55);
+
+  --color-prayer-card: #1e5b4a;
+  --color-prayer-edge: transparent;
+  --color-prayer-ink: #ffffff;
+  --color-prayer-ink-muted: rgba(255, 255, 255, 0.72);
+  --color-prayer-chip: rgba(255, 255, 255, 0.14);
+  --color-prayer-button: rgba(255, 255, 255, 0.17);
+  --color-prayer-button-ink: #ffffff;
+
+  --text-page-title: 24px;
+  --text-page-title--line-height: 35px;
+  --text-section-title: 16px;
+  --text-section-title--line-height: 24px;
+  --text-card-title: 15px;
+  --text-card-title--line-height: 23px;
+  --text-body: 15px;
+  --text-body--line-height: 29px;
+  --text-body-sm: 12.5px;
+  --text-body-sm--line-height: 24px;
+  --text-button: 13.5px;
+  --text-button--line-height: 19px;
+  --text-row-title: 12px;
+  --text-row-title--line-height: 17px;
+  --text-meta: 11.5px;
+  --text-meta--line-height: 16px;
+  --text-kicker: 10.5px;
+  --text-kicker--line-height: 14px;
+  --text-micro: 9.5px;
+  --text-micro--line-height: 12px;
+  --text-quran: 28px;
+  --text-quran--line-height: 67px;
+  --text-quran-card: 27px;
+  --text-quran-card--line-height: 55px;
+  --text-hadith: 15px;
+  --text-hadith--line-height: 29px;
+  --text-dhikr: 25px;
+  --text-dhikr--line-height: 68px;
+
+  --font-ui: "Kufam_400Regular";
+  --font-ui-medium: "Kufam_500Medium";
+  --font-ui-semibold: "Kufam_600SemiBold";
+  --font-ui-bold: "Kufam_700Bold";
+  --font-scripture: "Amiri_400Regular";
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-gutter: 18px;
+  --spacing-section: 24px;
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-card: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --radius-full: 9999px;
+
+  --shadow-overlay: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #0e1512;
+    --color-surface: #1d2a26;
+    --color-ink: #f1eee6;
+    --color-ink-muted: #93a09a;
+    --color-emerald: #4c9e85;
+    --color-mist: #22322b;
+    --color-hairline: #1f2e28;
+    --color-overlay: rgba(0, 0, 0, 0.55);
+
+    --color-prayer-card: #2a6e58;
+    --color-prayer-edge: #34795f;
+    --color-prayer-ink: #f1eee6;
+    --color-prayer-ink-muted: rgba(241, 238, 230, 0.9);
+    --color-prayer-chip: rgba(241, 238, 230, 0.3);
+    --color-prayer-button: rgba(241, 238, 230, 0.3);
+    --color-prayer-button-ink: #0e1512;
+  }
+}
