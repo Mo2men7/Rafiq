@@ -59,7 +59,8 @@
   --font-ui-medium: "Kufam_500Medium";
   --font-ui-semibold: "Kufam_600SemiBold";
   --font-ui-bold: "Kufam_700Bold";
-  --font-scripture: "Amiri_400Regular";
+  --font-scripture: "AmiriQuran_400Regular";
+  --font-logo: "Rakkas_400Regular";
 
   --spacing-xs: 4px;
   --spacing-sm: 8px;
