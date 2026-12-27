@@ -1,5 +1,5 @@
 import { usePathname } from "expo-router";
-import { Bell } from "lucide-react-native";
+import { ArrowRight, Bell } from "lucide-react-native";
 import { Image, Text, View } from "react-native";
 
 const AppHeader = () => {
@@ -13,15 +13,19 @@ const AppHeader = () => {
       <View className="flex-row-reverse items-center space-x-2 space-x-reverse">
         <Image
           source={require("../../../assets/images/splash-icon.png")}
-          className="w-16 h-16"
+          className="size-14"
         />
-        <Text className="text-lg font-bold text-emerald font-logo">رفيق</Text>
+        <Text className="text-2xl font-bold text-ink font-logo">رفيق</Text>
       </View>
 
       <View>
-        <View className="rounded-full p-3 bg-surface">
+        <View className="rounded-full p-3 bg-hairline">
           {/* ink */}
-          <Bell size={24} color="#f1eee6" strokeWidth={2} />
+          {isHome ? (
+            <Bell size={20} color="#f1eee6" strokeWidth={2} />
+          ) : (
+            <ArrowRight size={20} color="#f1eee6" strokeWidth={2} />
+          )}
         </View>
       </View>
     </View>

@@ -15,7 +15,7 @@ import "../../global.css";
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded] = useFonts({
+  const [ready, err] = useFonts({
     Kufam_400Regular,
     Kufam_500Medium,
     Kufam_600SemiBold,
@@ -25,10 +25,11 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (loaded) SplashScreen.hide();
-  }, [loaded]);
+    if (err) console.error("font loaded failed", err);
+    if (ready || err) SplashScreen.hide();
+  }, [ready, err]);
 
-  if (loaded) return null;
+  if (!ready && !err) return null;
 
   return <Stack screenOptions={{ headerShown: false }} />;
 }

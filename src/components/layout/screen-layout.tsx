@@ -3,7 +3,8 @@ import AppHeader from "./app-header";
 
 const ScreenLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <SafeAreaView className="flex-1 items-center justify-center bg-ground">
+    //  items-center justify-center
+    <SafeAreaView className="flex-1 bg-ground px-3">
       <AppHeader />
       {children}
       {/* <StatusBar style="dark" /> */}
