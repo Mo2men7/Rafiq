@@ -55,10 +55,10 @@
   --text-dhikr: 25px;
   --text-dhikr--line-height: 68px;
 
-  --font-ui: "Kufam_400Regular";
-  --font-ui-medium: "Kufam_500Medium";
-  --font-ui-semibold: "Kufam_600SemiBold";
-  --font-ui-bold: "Kufam_700Bold";
+  --font-ui: "IBMPlexSansArabic_400Regular";
+  --font-ui-medium: "IBMPlexSansArabic_500Medium";
+  --font-ui-semibold: "IBMPlexSansArabic_600SemiBold";
+  --font-ui-bold: "IBMPlexSansArabic_700Bold";
   --font-scripture: "AmiriQuran_400Regular";
   --font-logo: "Rakkas_400Regular";
 

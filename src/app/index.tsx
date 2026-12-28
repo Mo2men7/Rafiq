@@ -1,13 +1,149 @@
+import SectionHeader from "@/components/common/section-header";
 import ScreenLayout from "@/components/layout/screen-layout";
-import { Text, View } from "react-native";
+import BasicTile from "@/components/screens/home/basic-tile";
+import DailyWirdCard from "@/components/screens/home/daily-wird-card";
+import PcikCard from "@/components/screens/home/pick-card";
+import { Href } from "expo-router";
+import {
+  Bookmark,
+  BookOpen,
+  BookText,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Heart,
+  Settings,
+} from "lucide-react-native";
+import { FlatList, Text, View } from "react-native";
+
+export const BASICS = [
+  {
+    id: "quran",
+    name: "القرآن",
+    icon: BookOpen,
+  },
+  {
+    id: "hadith",
+    name: "الحديث",
+    icon: BookText,
+  },
+  {
+    id: "prayer-times",
+    name: "المواقيت",
+    icon: Clock,
+  },
+  {
+    id: "qibla",
+    name: "القبلة",
+    icon: Compass,
+  },
+  {
+    id: "adhkar",
+    name: "الأذكار",
+    icon: Bookmark,
+  },
+  {
+    id: "favorites",
+    name: "المفضلة",
+    icon: Heart,
+  },
+  {
+    id: "settings",
+    name: "الإعدادات",
+    icon: Settings,
+  },
+];
 
 export default function Index() {
+  const today = new Date();
+  const hijriDate = today.toLocaleDateString("ar-EG-u-ca-islamic-umalqura", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const arabicDate = today.toLocaleDateString("ar-EG", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
   return (
     <ScreenLayout>
-      <View className="flex-1 items-center justify-center bg-ground">
-        <Text className="text-xl font-bold text-emerald font-ui">
+      <View className="gap-2">
+        <Text className="text-3xl font-bold text-ink font-ui">
           السلام عليكم, مؤمن
         </Text>
+
+        <Text className="text-md text-ink-muted font-ui">
+          {hijriDate} - {arabicDate}
+        </Text>
+      </View>
+
+      <View className="bg-prayer-card rounded-3xl p-4 gap-5">
+        <View className="flex justify-between items-center flex-row">
+          <Text className="text-sm text-prayer-ink-muted font-ui">
+            الصلاة القادمة
+          </Text>
+
+          <View className="bg-prayer-chip rounded-full px-3 py-1 flex flex-row gap-1 items-center">
+            <CheckCircle2 color="#0e1512" size={12} />
+            <Text className="text-sm text-prayer-button-ink font-ui ">
+              6 أيام ورا بعض
+            </Text>
+          </View>
+        </View>
+
+        <View className="flex justify-between items-center flex-row">
+          <Text className="text-2xl text-prayer-ink font-ui font-bold">
+            المغرب
+          </Text>
+
+          <Text className="text-2xl text-prayer-ink font-ui font-bold">
+            4:48
+          </Text>
+        </View>
+
+        <View className="flex justify-between items-center flex-row">
+          <Text className="text-sm text-prayer-ink-muted font-ui">
+            بعد ٥٨ دقيقة
+          </Text>
+
+          <Text className="text-sm text-prayer-button-ink font-ui bg-prayer-button rounded-full px-3 py-1">
+            صليت العصر
+          </Text>
+        </View>
+      </View>
+
+      <View className="gap-3">
+        <SectionHeader title="وردة النهاردة" subtitle="1 من 9" />
+        <DailyWirdCard />
+      </View>
+
+      <View className="gap-3">
+        <SectionHeader title="اختياراتي" subtitle="الكل" href="#" />
+        <PcikCard />
+        <PcikCard />
+      </View>
+
+      <View className="gap-3">
+        <SectionHeader title="الأساسيات" />
+        <FlatList
+          data={BASICS}
+          numColumns={2}
+          keyExtractor={(item) => item.id}
+          columnWrapperStyle={{ gap: 10 }}
+          contentContainerStyle={{ gap: 10 }}
+          renderItem={({ item }) => (
+            <View className="flex-1">
+              <BasicTile
+                tile={item.name}
+                Icon={item.icon}
+                href={`/${item.id}` as Href}
+              />
+            </View>
+          )}
+        />
       </View>
     </ScreenLayout>
   );

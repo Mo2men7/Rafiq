@@ -39,16 +39,7 @@
         "expo-localization",
         {
           "supportsRTL": true,
-          "supportedLocales": {
-            "ios": [
-              "en",
-              "ar"
-            ],
-            "android": [
-              "en",
-              "ar"
-            ]
-          }
+          "forceRTL": true
         }
       ],
       "expo-font"

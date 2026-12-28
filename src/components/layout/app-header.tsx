@@ -8,7 +8,7 @@ const AppHeader = () => {
 
   return (
     <View
-      className={`w-full items-center justify-between bg-transparent py-4 ${isHome ? "flex-row-reverse" : "flex-row"}`}
+      className={`w-full items-center justify-between bg-transparent py-4 ${isHome ? "flex-row" : "flex-row-reverse"}`}
     >
       <View className="flex-row-reverse items-center space-x-2 space-x-reverse">
         <Image

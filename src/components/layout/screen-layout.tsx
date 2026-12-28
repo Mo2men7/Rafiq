@@ -1,12 +1,19 @@
+import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AppHeader from "./app-header";
 
-const ScreenLayout = ({ children }: { children: React.ReactNode }) => {
+const ScreenLayout = ({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => {
   return (
     //  items-center justify-center
-    <SafeAreaView className="flex-1 bg-ground px-3">
+    <SafeAreaView className={`flex-1 bg-ground px-3 gap-4 ${className || ""}`}>
       <AppHeader />
-      {children}
+      <ScrollView style={{ flex: 1 }}>{children}</ScrollView>
       {/* <StatusBar style="dark" /> */}
     </SafeAreaView>
   );
