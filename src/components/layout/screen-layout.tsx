@@ -11,7 +11,10 @@ const ScreenLayout = ({
 }) => {
   return (
     //  items-center justify-center
-    <SafeAreaView className={`flex-1 bg-ground px-3 gap-4 ${className || ""}`}>
+    <SafeAreaView
+      style={{ flex: 1 }}
+      className={`bg-ground px-3 gap-4 ${className || ""}`}
+    >
       <AppHeader />
       <ScrollView style={{ flex: 1 }}>{children}</ScrollView>
       {/* <StatusBar style="dark" /> */}

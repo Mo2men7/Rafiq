@@ -39,7 +39,7 @@
         "expo-localization",
         {
           "supportsRTL": true,
-          "forceRTL": true
+          "forcesRTL": true
         }
       ],
       "expo-font"

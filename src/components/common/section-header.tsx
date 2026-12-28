@@ -10,18 +10,20 @@ type SectionHeaderProps = {
 const SectionHeader = ({ title, subtitle, href }: SectionHeaderProps) => {
   return (
     <View className="flex-row items-center justify-between">
-      <Text className="text-lg font-ui-medium text-ink">{title}</Text>
+      <Text className="text-section-title font-ui-medium text-ink">
+        {title}
+      </Text>
 
       {subtitle &&
         (href ? (
           <Link
             href={href as any}
-            className="text-md font-ui-medium text-ink-muted"
+            className="text-row-title font-ui-medium text-ink-muted"
           >
             {subtitle}
           </Link>
         ) : (
-          <Text className="text-md font-ui-medium text-ink-muted">
+          <Text className="text-row-title font-ui-medium text-ink-muted">
             {subtitle}
           </Text>
         ))}
