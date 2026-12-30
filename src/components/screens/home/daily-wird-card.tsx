@@ -7,7 +7,7 @@ const onListen = () => {
 
 const DailyWirdCard = () => {
   return (
-    <View className="bg-surface border border-mist rounded-sheet p-lg gap-xl">
+    <View className="bg-surface border border-mist rounded-sheet p-lg gap-sm">
       <Text className="text-kicker text-emerald font-ui">درس</Text>
       <Text className="text-card-title text-ink font-ui-medium">
         الصبر مش انك متضايقش
@@ -23,7 +23,9 @@ const DailyWirdCard = () => {
           className="bg-prayer-card rounded-xs px-md py-sm flex flex-row gap-xs items-center"
         >
           <PlayCircle size={12} />
-          <Text className="font-ui text-button text-prayer-button-ink">استمع</Text>
+          <Text className="font-ui text-button text-prayer-button-ink">
+            استمع
+          </Text>
         </Pressable>
       </View>
     </View>

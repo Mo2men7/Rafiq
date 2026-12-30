@@ -17,7 +17,7 @@ const BasicTile = ({
   return (
     <Link href={href} asChild>
       <Pressable className="flex flex-row justify-between items-center bg-surface border border-mist rounded-sheet p-lg">
-        <Text className="text-card-title text-ink-muted font-ui">{tile}</Text>
+        <Text className="text-card-title text-ink font-ui">{tile}</Text>
 
         <View className="bg-mist rounded-full p-sm">
           <Icon size={20} color={emerald} />

@@ -1,6 +1,6 @@
 import { useColorVar } from "@/hooks/use-color-var";
 import { usePathname } from "expo-router";
-import { ArrowRight, Bell } from "lucide-react-native";
+import { Bell, ChevronRight } from "lucide-react-native";
 import { Image, Text, View } from "react-native";
 
 const AppHeader = () => {
@@ -26,11 +26,10 @@ const AppHeader = () => {
 
       <View>
         <View className="rounded-full p-md bg-hairline">
-          {/* ink */}
           {isHome ? (
             <Bell size={20} color={ink} strokeWidth={2} />
           ) : (
-            <ArrowRight size={20} color={ink} strokeWidth={2} />
+            <ChevronRight size={20} color={ink} strokeWidth={2} />
           )}
         </View>
       </View>

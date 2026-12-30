@@ -4,6 +4,7 @@ import BasicTile from "@/components/screens/home/basic-tile";
 import DailyWirdCard from "@/components/screens/home/daily-wird-card";
 import PcikCard from "@/components/screens/home/pick-card";
 import { useColorVar } from "@/hooks/use-color-var";
+import { fullDate } from "@/utils/full-date";
 import { Href } from "expo-router";
 import {
   Bookmark,
@@ -29,7 +30,7 @@ export const BASICS = [
     icon: BookText,
   },
   {
-    id: "prayer-times",
+    id: "times",
     name: "المواقيت",
     icon: Clock,
   },
@@ -57,18 +58,6 @@ export const BASICS = [
 
 export default function Index() {
   const chipInk = useColorVar("--color-prayer-button-ink");
-  const today = new Date();
-  const hijriDate = today.toLocaleDateString("ar-EG-u-ca-islamic-umalqura", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-  const arabicDate = today.toLocaleDateString("ar-EG", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 
   return (
     <ScreenLayout>
@@ -78,12 +67,10 @@ export default function Index() {
             السلام عليكم, مؤمن
           </Text>
 
-          <Text className="text-meta text-ink-muted font-ui">
-            {hijriDate} - {arabicDate}
-          </Text>
+          <Text className="text-meta text-ink-muted font-ui">{fullDate()}</Text>
         </View>
 
-        <View className="bg-prayer-card rounded-sheet p-lg gap-xl">
+        <View className="bg-prayer-card rounded-sheet p-lg gap-lg">
           <View className="flex justify-between items-center flex-row">
             <Text className="text-body-sm text-prayer-ink-muted font-ui">
               الصلاة القادمة
