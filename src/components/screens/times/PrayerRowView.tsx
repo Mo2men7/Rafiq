@@ -19,21 +19,19 @@ const PrayerRowView = ({
 }: PrayerRowViewProps) => {
   const MAIN_ROWS = ["sunrise", "nextFajr"];
   const isMain = row.fard || MAIN_ROWS.includes(row.key);
-
   const sunriseNote = row.key === "sunrise" ? "ينتهي الفجر ، يبدأ الضحى" : null;
-
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
   const tomorrowLabel =
     row.key === "nextFajr"
       ? `بكرة · ${new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura", {
           weekday: "long",
           day: "numeric",
           month: "long",
-        }).format(
-          new Date(Date.now() + 86_400_000),
-        )} · ${new Intl.DateTimeFormat("ar-EG", {
+        }).format(new Date(tomorrow))} · ${new Intl.DateTimeFormat("ar-EG", {
           day: "numeric",
           month: "long",
-        }).format(new Date(Date.now() + 86_400_000))} `
+        }).format(new Date(tomorrow))} `
       : null;
 
   return (

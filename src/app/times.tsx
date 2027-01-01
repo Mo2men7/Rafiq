@@ -4,9 +4,9 @@ import { useColorVar } from "@/hooks/use-color-var";
 import { useNow } from "@/hooks/use-now";
 import { usePrayerTimes } from "@/hooks/use-prayer-times";
 import { fullDate } from "@/utils/full-date";
-import { timeUntil } from "@/utils/prayer-times";
+import { locate, timeUntil } from "@/utils/prayer-times";
 import { Bell, Clock } from "lucide-react-native";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Switch, Text, View } from "react-native";
 
 const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
@@ -20,8 +20,11 @@ export default function TimesScreen() {
   const emerald = useColorVar("--color-emerald");
   const now = useNow();
   const { times, location, loading, permissionDenied, mode } = usePrayerTimes();
-
-  const remaining = times?.next ? timeUntil(times.next.at, now) : null;
+  const { current, next } = useMemo(
+    () => (times ? locate(times.byKey, now) : { current: null, next: null }),
+    [times?.byKey, now],
+  );
+  const remaining = next ? timeUntil(next.at, now) : null;
 
   return (
     <ScreenLayout>
@@ -33,8 +36,8 @@ export default function TimesScreen() {
           <Text className="text-meta text-ink-muted font-ui">{fullDate()}</Text>
           <Text className="text-meta text-ink-muted font-ui">
             {/* بور سعيد - بتوقيت مصر */}
+            {/* · {location.timeZone.replace("Africa/", "")} */}
             {location.label}
-            {mode === "gps" && !permissionDenied ? "" : ""} · بتوقيت مصر
           </Text>
         </View>
 
@@ -50,9 +53,9 @@ export default function TimesScreen() {
                 row={row}
                 timeZone={location.timeZone}
                 isLast={index === times.rows.length - 1}
-                isCurrent={times.current === row.key}
+                isCurrent={current === row.key}
                 remainingText={
-                  times.next?.key === row.key && remaining
+                  next?.key === row.key && remaining
                     ? `فاضل ${toAr(
                         remaining.hours > 0
                           ? `${remaining.hours}:${String(remaining.minutes).padStart(2, "0")}`

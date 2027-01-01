@@ -118,7 +118,7 @@ export function computeDay(
     fajr: today.fajr,
     sunrise: today.sunrise,
     duhaStart: addMinutes(today.sunrise, DUHA_START_AFTER_SUNRISE_MIN),
-    duhaEnd: addMinutes(today.sunrise, -DUHA_END_BEFORE_DHUHR_MIN),
+    duhaEnd: addMinutes(today.dhuhr, -DUHA_END_BEFORE_DHUHR_MIN),
     dhuhr: today.dhuhr,
     asr: today.asr,
     maghrib: today.maghrib,

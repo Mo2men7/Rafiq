@@ -7,18 +7,23 @@ import { useColorVar } from "@/hooks/use-color-var";
 import { useNow } from "@/hooks/use-now";
 import { usePrayerTimes } from "@/hooks/use-prayer-times";
 import { fullDate } from "@/utils/full-date";
-import { formatTime, timeUntil } from "@/utils/prayer-times";
+import {
+  formatTime,
+  locate,
+  PRAYER_LABELS,
+  timeUntil,
+} from "@/utils/prayer-times";
 import { Href } from "expo-router";
 import {
   Bookmark,
   BookOpen,
   BookText,
-  CheckCircle2,
   Clock,
   Compass,
   Heart,
   Settings,
 } from "lucide-react-native";
+import { useMemo } from "react";
 import { Text, View } from "react-native";
 
 export const BASICS = [
@@ -63,8 +68,12 @@ export default function Index() {
   const chipInk = useColorVar("--color-prayer-button-ink");
 
   const { times, location } = usePrayerTimes();
-  const nextPrayer = times?.rows.find((row) => row.key === times?.next.key);
-  const remaining = times?.next ? timeUntil(times.next.at, useNow()) : null;
+  const now = useNow();
+  const { next } = useMemo(
+    () => (times ? locate(times.byKey, now) : { next: null }),
+    [times?.byKey, now],
+  );
+  const remaining = next ? timeUntil(next.at, now) : null;
 
   const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
   const toAr = (n: number | string) =>
@@ -81,48 +90,50 @@ export default function Index() {
           <Text className="text-meta text-ink-muted font-ui">{fullDate()}</Text>
         </View>
 
-        <View className="bg-prayer-card rounded-sheet p-lg gap-lg">
-          <View className="flex justify-between items-center flex-row">
-            <Text className="text-body-sm text-prayer-ink-muted font-ui">
-              الصلاة القادمة
-            </Text>
-
-            <View className="bg-prayer-chip rounded-pill px-md py-xs flex flex-row gap-xs items-center">
-              <CheckCircle2 color={chipInk} size={12} />
-              <Text className="text-meta text-prayer-button-ink font-ui ">
-                6 أيام ورا بعض
+        {next?.key && (
+          <View className="bg-prayer-card rounded-sheet p-lg gap-lg">
+            <View className="flex justify-between items-center flex-row">
+              <Text className="text-body-sm text-prayer-ink-muted font-ui">
+                الصلاة القادمة
               </Text>
+
+              {/* <View className="bg-prayer-chip rounded-pill px-md py-xs flex flex-row gap-xs items-center">
+                <CheckCircle2 color={chipInk} size={12} />
+                <Text className="text-meta text-prayer-button-ink font-ui ">
+                  6 أيام ورا بعض
+                </Text>
+              </View> */}
+            </View>
+
+            <View className="flex justify-between items-center flex-row">
+              <Text className="text-page-title text-prayer-ink font-ui font-bold">
+                {PRAYER_LABELS[next?.key]}
+              </Text>
+
+              {next?.at && (
+                <Text className="text-page-title text-prayer-ink font-ui font-bold">
+                  {formatTime(next?.at, location.timeZone)}
+                </Text>
+              )}
+            </View>
+
+            <View className="flex justify-between items-center flex-row">
+              <Text className="text-body-sm text-prayer-ink-muted font-ui">
+                {remaining
+                  ? `فاضل ${toAr(
+                      remaining.hours > 0
+                        ? `${remaining.hours}:${String(remaining.minutes).padStart(2, "0")}`
+                        : remaining.minutes,
+                    )}`
+                  : null}
+              </Text>
+
+              {/* <Text className="text-button text-prayer-button-ink font-ui bg-prayer-button rounded-pill px-md py-xs">
+                صليت العصر
+              </Text> */}
             </View>
           </View>
-
-          <View className="flex justify-between items-center flex-row">
-            <Text className="text-section-title text-prayer-ink font-ui font-bold">
-              {nextPrayer?.label}
-            </Text>
-
-            {nextPrayer?.at && (
-              <Text className="text-section-title text-prayer-ink font-ui font-bold">
-                {formatTime(nextPrayer?.at, location.timeZone)}
-              </Text>
-            )}
-          </View>
-
-          <View className="flex justify-between items-center flex-row">
-            <Text className="text-body-sm text-prayer-ink-muted font-ui">
-              {remaining
-                ? `فاضل ${toAr(
-                    remaining.hours > 0
-                      ? `${remaining.hours}:${String(remaining.minutes).padStart(2, "0")}`
-                      : remaining.minutes,
-                  )} دقيقة`
-                : null}
-            </Text>
-
-            <Text className="text-button text-prayer-button-ink font-ui bg-prayer-button rounded-pill px-md py-xs">
-              صليت العصر
-            </Text>
-          </View>
-        </View>
+        )}
 
         <View className="gap-md">
           <SectionHeader title="وردة النهاردة" subtitle="1 من 9" />

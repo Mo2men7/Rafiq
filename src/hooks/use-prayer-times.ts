@@ -42,6 +42,7 @@ export function usePrayerTimes() {
 
   // 1) reading the preferences
   useEffect(() => {
+    mounted.current = true;
     (async () => {
       try {
         const [savedMode, savedCity, savedMethod] = await Promise.all([
