@@ -1,12 +1,17 @@
 import { useColorVar } from "@/hooks/use-color-var";
-import { usePathname } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 import { Bell, ChevronRight } from "lucide-react-native";
-import { Image, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 
 const AppHeader = () => {
+  const ink = useColorVar("--color-ink");
+  const router = useRouter();
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const ink = useColorVar("--color-ink");
+
+  const onBack = () => {
+    router.back();
+  };
 
   return (
     <View
@@ -25,13 +30,21 @@ const AppHeader = () => {
       </View>
 
       <View>
-        <View className="rounded-full p-md bg-hairline">
-          {isHome ? (
+        {isHome ? (
+          <View className="rounded-full p-md bg-hairline">
             <Bell size={20} color={ink} strokeWidth={2} />
-          ) : (
-            <ChevronRight size={20} color={ink} strokeWidth={2} />
-          )}
-        </View>
+          </View>
+        ) : (
+          <Pressable
+            onPress={onBack}
+            accessibilityLabel="Go back"
+            accessibilityRole="button"
+          >
+            <View className="rounded-full p-md bg-hairline">
+              <ChevronRight size={20} color={ink} strokeWidth={2} />
+            </View>
+          </Pressable>
+        )}
       </View>
     </View>
   );
